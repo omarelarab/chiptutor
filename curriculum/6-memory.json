@@ -1,0 +1,61 @@
+[
+  {
+    "id": "15",
+    "title": "The Clock and the D Flip-Flop (Memory!)",
+    "goal": "Free build: drop a CLOCK and a DFF, wire the clock into the flip-flop, and feed a switch into its data input. Watch the DFF capture and HOLD that bit on each clock tick. This is the leap from stateless logic to MEMORY: the flip-flop is how a CPU remembers a bit across time.",
+    "palette": [
+      "INPUT",
+      "OUTPUT",
+      "CLOCK",
+      "DFF"
+    ],
+    "target": null
+  },
+  {
+    "id": "16",
+    "title": "Load-Enabled 1-Bit Register",
+    "goal": "Free build: put a 2-to-1 mux in front of a DFF so a 'load' control chooses between the NEW input (load=1) and the flip-flop's OWN fed-back value (load=0). Now the bit either updates or keeps its value, exactly how a CPU register holds an operand until told to change.",
+    "palette": [
+      "INPUT",
+      "OUTPUT",
+      "NOT",
+      "AND",
+      "OR",
+      "CLOCK",
+      "DFF"
+    ],
+    "target": null
+  },
+  {
+    "id": "17",
+    "title": "The Toggling Bit (Divide-by-Two)",
+    "goal": "Free build: feed a DFF's inverted output back into its own input so it flips every clock tick, blinking 0,1,0,1. A bit that flips on each tick is the simplest counter and the foundation of timing and counting inside a CPU.",
+    "palette": [
+      "INPUT",
+      "OUTPUT",
+      "NOT",
+      "AND",
+      "OR",
+      "XOR",
+      "CLOCK",
+      "DFF"
+    ],
+    "target": null
+  },
+  {
+    "id": "18",
+    "title": "A 2-Bit Counter",
+    "goal": "Free build: chain two toggling bits so the second flips only when the first rolls over, counting 00, 01, 10, 11 and back. A counter that steps through values in order is the core idea behind the program counter that walks a CPU through its instructions.",
+    "palette": [
+      "INPUT",
+      "OUTPUT",
+      "NOT",
+      "AND",
+      "OR",
+      "XOR",
+      "CLOCK",
+      "DFF"
+    ],
+    "target": null
+  }
+]

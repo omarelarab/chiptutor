@@ -1,0 +1,124 @@
+[
+  {
+    "id": "19",
+    "title": "Program Counter: Count, Reset, Hold",
+    "goal": "Free build: take your counter and add control inputs, a 'reset' that forces it back to 0 and an 'enable' that lets it advance only when asked (use muxes to choose increment vs. hold vs. zero). This is a program counter: it tracks WHICH instruction address a CPU fetches next.",
+    "palette": [
+      "INPUT",
+      "OUTPUT",
+      "NOT",
+      "AND",
+      "OR",
+      "XOR",
+      "CLOCK",
+      "DFF"
+    ],
+    "target": null
+  },
+  {
+    "id": "20",
+    "title": "Decoding Instruction Bits Into Control",
+    "goal": "Build a tiny opcode decoder: treat the two inputs as a 2-bit opcode and light exactly one of four output lines for each code (a one-of-four decoder made from AND/NOT). Turning an opcode into discrete control lines is precisely how a CPU's control unit decides which parts to activate.",
+    "palette": [
+      "INPUT",
+      "OUTPUT",
+      "NOT",
+      "AND",
+      "OR"
+    ],
+    "target": {
+      "inputs": [
+        "a",
+        "b"
+      ],
+      "outputs": [
+        "op0",
+        "op1",
+        "op2",
+        "op3"
+      ],
+      "rows": [
+        {
+          "in": [
+            0,
+            0
+          ],
+          "out": [
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "in": [
+            0,
+            1
+          ],
+          "out": [
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "in": [
+            1,
+            0
+          ],
+          "out": [
+            0,
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "in": [
+            1,
+            1
+          ],
+          "out": [
+            0,
+            0,
+            0,
+            1
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "21",
+    "title": "Datapath Assembly: Register + ALU Loop",
+    "goal": "Free build: wire a load-enabled register so its stored value feeds your ALU, and route the ALU result back to the register's input through a mux. Driven by a clock, this register-to-ALU-and-back loop is the beating datapath every CPU uses to compute and store results step by step.",
+    "palette": [
+      "INPUT",
+      "OUTPUT",
+      "NOT",
+      "AND",
+      "OR",
+      "XOR",
+      "CLOCK",
+      "DFF"
+    ],
+    "target": null
+  },
+  {
+    "id": "22",
+    "title": "The Tiny CPU: Fetch, Decode, Execute",
+    "goal": "Free build the finale: connect your program counter (which instruction next), your opcode decoder (control lines), your ALU (compute), and your registers (store) into one clocked machine that fetches an instruction, decodes it, and executes it each tick. Wiring these parts under control logic is what turns a pile of gates into a real, programmable processor.",
+    "palette": [
+      "INPUT",
+      "OUTPUT",
+      "NOT",
+      "AND",
+      "OR",
+      "XOR",
+      "CLOCK",
+      "DFF"
+    ],
+    "target": null
+  }
+]

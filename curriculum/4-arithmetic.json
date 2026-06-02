@@ -1,0 +1,417 @@
+[
+  {
+    "id": "10",
+    "title": "Half Adder: Adding Two Bits",
+    "goal": "Add two single bits: the sum is a XOR b and the carry is a AND b. This is the atom of all binary arithmetic, the smallest piece of a CPU's adder.",
+    "palette": [
+      "INPUT",
+      "OUTPUT",
+      "NOT",
+      "AND",
+      "OR",
+      "XOR"
+    ],
+    "target": {
+      "inputs": [
+        "a",
+        "b"
+      ],
+      "outputs": [
+        "carry",
+        "sum"
+      ],
+      "rows": [
+        {
+          "in": [
+            0,
+            0
+          ],
+          "out": [
+            0,
+            0
+          ]
+        },
+        {
+          "in": [
+            0,
+            1
+          ],
+          "out": [
+            0,
+            1
+          ]
+        },
+        {
+          "in": [
+            1,
+            0
+          ],
+          "out": [
+            0,
+            1
+          ]
+        },
+        {
+          "in": [
+            1,
+            1
+          ],
+          "out": [
+            1,
+            0
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "11",
+    "title": "Full Adder: Adding Three Bits",
+    "goal": "Add two bits plus a carry-in: sum = a XOR b XOR cin, and carry-out is 1 when at least two inputs are 1 (the majority). The full adder is the repeatable cell you chain to add wide numbers in a CPU.",
+    "palette": [
+      "INPUT",
+      "OUTPUT",
+      "NOT",
+      "AND",
+      "OR",
+      "XOR"
+    ],
+    "target": {
+      "inputs": [
+        "a",
+        "b",
+        "cin"
+      ],
+      "outputs": [
+        "cout",
+        "sum"
+      ],
+      "rows": [
+        {
+          "in": [
+            0,
+            0,
+            0
+          ],
+          "out": [
+            0,
+            0
+          ]
+        },
+        {
+          "in": [
+            0,
+            0,
+            1
+          ],
+          "out": [
+            0,
+            1
+          ]
+        },
+        {
+          "in": [
+            0,
+            1,
+            0
+          ],
+          "out": [
+            0,
+            1
+          ]
+        },
+        {
+          "in": [
+            0,
+            1,
+            1
+          ],
+          "out": [
+            1,
+            0
+          ]
+        },
+        {
+          "in": [
+            1,
+            0,
+            0
+          ],
+          "out": [
+            0,
+            1
+          ]
+        },
+        {
+          "in": [
+            1,
+            0,
+            1
+          ],
+          "out": [
+            1,
+            0
+          ]
+        },
+        {
+          "in": [
+            1,
+            1,
+            0
+          ],
+          "out": [
+            1,
+            0
+          ]
+        },
+        {
+          "in": [
+            1,
+            1,
+            1
+          ],
+          "out": [
+            1,
+            1
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "12",
+    "title": "2-Bit Ripple-Carry Adder",
+    "goal": "Chain two adder stages so the carry-out of the low bit ripples into the high bit, adding two 2-bit numbers A=(a,b) and B=(c,d) into s1,s0 with a final cout. Chaining identical adder cells like this is exactly how a CPU adds full-width words.",
+    "palette": [
+      "INPUT",
+      "OUTPUT",
+      "NOT",
+      "AND",
+      "OR",
+      "XOR"
+    ],
+    "target": {
+      "inputs": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ],
+      "outputs": [
+        "cout",
+        "s0",
+        "s1"
+      ],
+      "rows": [
+        {
+          "in": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "out": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "in": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "out": [
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "in": [
+            0,
+            0,
+            1,
+            0
+          ],
+          "out": [
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "in": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "out": [
+            0,
+            1,
+            1
+          ]
+        },
+        {
+          "in": [
+            0,
+            1,
+            0,
+            0
+          ],
+          "out": [
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "in": [
+            0,
+            1,
+            0,
+            1
+          ],
+          "out": [
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "in": [
+            0,
+            1,
+            1,
+            0
+          ],
+          "out": [
+            0,
+            1,
+            1
+          ]
+        },
+        {
+          "in": [
+            0,
+            1,
+            1,
+            1
+          ],
+          "out": [
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "in": [
+            1,
+            0,
+            0,
+            0
+          ],
+          "out": [
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "in": [
+            1,
+            0,
+            0,
+            1
+          ],
+          "out": [
+            0,
+            1,
+            1
+          ]
+        },
+        {
+          "in": [
+            1,
+            0,
+            1,
+            0
+          ],
+          "out": [
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "in": [
+            1,
+            0,
+            1,
+            1
+          ],
+          "out": [
+            1,
+            1,
+            0
+          ]
+        },
+        {
+          "in": [
+            1,
+            1,
+            0,
+            0
+          ],
+          "out": [
+            0,
+            1,
+            1
+          ]
+        },
+        {
+          "in": [
+            1,
+            1,
+            0,
+            1
+          ],
+          "out": [
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "in": [
+            1,
+            1,
+            1,
+            0
+          ],
+          "out": [
+            1,
+            1,
+            0
+          ]
+        },
+        {
+          "in": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "out": [
+            1,
+            0,
+            1
+          ]
+        }
+      ]
+    }
+  }
+]

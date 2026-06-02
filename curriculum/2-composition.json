@@ -1,0 +1,179 @@
+[
+  {
+    "id": "5",
+    "title": "Build NAND From What You Know",
+    "goal": "Make a NAND (NOT-AND) by feeding an AND gate into a NOT gate: it is 1 unless both inputs are 1. NAND is the universal gate every chip can be built from, so proving you can compose it shows gates are your LEGO bricks.",
+    "palette": [
+      "INPUT",
+      "OUTPUT",
+      "NOT",
+      "AND",
+      "OR"
+    ],
+    "target": {
+      "inputs": [
+        "a",
+        "b"
+      ],
+      "outputs": [
+        "y"
+      ],
+      "rows": [
+        {
+          "in": [
+            0,
+            0
+          ],
+          "out": [
+            1
+          ]
+        },
+        {
+          "in": [
+            0,
+            1
+          ],
+          "out": [
+            1
+          ]
+        },
+        {
+          "in": [
+            1,
+            0
+          ],
+          "out": [
+            1
+          ]
+        },
+        {
+          "in": [
+            1,
+            1
+          ],
+          "out": [
+            0
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "6",
+    "title": "NOR and the Power of Composition",
+    "goal": "Compose a NOR (NOT-OR) from an OR gate followed by a NOT: it is 1 only when both inputs are 0. Like NAND, this proves any function can be assembled from the simple gates a CPU is made of.",
+    "palette": [
+      "INPUT",
+      "OUTPUT",
+      "NOT",
+      "AND",
+      "OR"
+    ],
+    "target": {
+      "inputs": [
+        "a",
+        "b"
+      ],
+      "outputs": [
+        "y"
+      ],
+      "rows": [
+        {
+          "in": [
+            0,
+            0
+          ],
+          "out": [
+            1
+          ]
+        },
+        {
+          "in": [
+            0,
+            1
+          ],
+          "out": [
+            0
+          ]
+        },
+        {
+          "in": [
+            1,
+            0
+          ],
+          "out": [
+            0
+          ]
+        },
+        {
+          "in": [
+            1,
+            1
+          ],
+          "out": [
+            0
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "7",
+    "title": "Build XOR From AND, OR, NOT",
+    "goal": "Assemble XOR ('they differ') using only AND, OR, and NOT: light the bulb when exactly one input is 1. XOR is the spark of binary addition, it computes the sum bit, so building it now unlocks arithmetic.",
+    "palette": [
+      "INPUT",
+      "OUTPUT",
+      "NOT",
+      "AND",
+      "OR"
+    ],
+    "target": {
+      "inputs": [
+        "a",
+        "b"
+      ],
+      "outputs": [
+        "y"
+      ],
+      "rows": [
+        {
+          "in": [
+            0,
+            0
+          ],
+          "out": [
+            0
+          ]
+        },
+        {
+          "in": [
+            0,
+            1
+          ],
+          "out": [
+            1
+          ]
+        },
+        {
+          "in": [
+            1,
+            0
+          ],
+          "out": [
+            1
+          ]
+        },
+        {
+          "in": [
+            1,
+            1
+          ],
+          "out": [
+            0
+          ]
+        }
+      ]
+    }
+  }
+]

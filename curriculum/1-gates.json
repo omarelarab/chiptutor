@@ -1,0 +1,190 @@
+[
+  {
+    "id": "1",
+    "title": "Your First Wire",
+    "goal": "Connect an input switch straight to an output bulb so flipping the switch lights the bulb. This single wire is how every signal travels through a CPU.",
+    "palette": [
+      "INPUT",
+      "OUTPUT"
+    ],
+    "target": {
+      "inputs": [
+        "a"
+      ],
+      "outputs": [
+        "y"
+      ],
+      "rows": [
+        {
+          "in": [
+            0
+          ],
+          "out": [
+            0
+          ]
+        },
+        {
+          "in": [
+            1
+          ],
+          "out": [
+            1
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "2",
+    "title": "The Inverter (NOT)",
+    "goal": "Use a NOT gate to flip a bit: 0 becomes 1 and 1 becomes 0. Inverting a signal is the most basic decision a CPU can make and shows up inside almost every other part.",
+    "palette": [
+      "INPUT",
+      "OUTPUT",
+      "NOT"
+    ],
+    "target": {
+      "inputs": [
+        "a"
+      ],
+      "outputs": [
+        "y"
+      ],
+      "rows": [
+        {
+          "in": [
+            0
+          ],
+          "out": [
+            1
+          ]
+        },
+        {
+          "in": [
+            1
+          ],
+          "out": [
+            0
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "3",
+    "title": "AND: Both Must Be True",
+    "goal": "Wire an AND gate so the bulb lights only when BOTH inputs are 1. AND lets a CPU check that several conditions hold at once, the heart of selection and arithmetic carry logic.",
+    "palette": [
+      "INPUT",
+      "OUTPUT",
+      "NOT",
+      "AND"
+    ],
+    "target": {
+      "inputs": [
+        "a",
+        "b"
+      ],
+      "outputs": [
+        "y"
+      ],
+      "rows": [
+        {
+          "in": [
+            0,
+            0
+          ],
+          "out": [
+            0
+          ]
+        },
+        {
+          "in": [
+            0,
+            1
+          ],
+          "out": [
+            0
+          ]
+        },
+        {
+          "in": [
+            1,
+            0
+          ],
+          "out": [
+            0
+          ]
+        },
+        {
+          "in": [
+            1,
+            1
+          ],
+          "out": [
+            1
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "4",
+    "title": "OR: Either One Will Do",
+    "goal": "Wire an OR gate so the bulb lights when AT LEAST ONE input is 1. OR is how a CPU combines alternatives, such as merging carries during addition.",
+    "palette": [
+      "INPUT",
+      "OUTPUT",
+      "NOT",
+      "AND",
+      "OR"
+    ],
+    "target": {
+      "inputs": [
+        "a",
+        "b"
+      ],
+      "outputs": [
+        "y"
+      ],
+      "rows": [
+        {
+          "in": [
+            0,
+            0
+          ],
+          "out": [
+            0
+          ]
+        },
+        {
+          "in": [
+            0,
+            1
+          ],
+          "out": [
+            1
+          ]
+        },
+        {
+          "in": [
+            1,
+            0
+          ],
+          "out": [
+            1
+          ]
+        },
+        {
+          "in": [
+            1,
+            1
+          ],
+          "out": [
+            1
+          ]
+        }
+      ]
+    }
+  }
+]

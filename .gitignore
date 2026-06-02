@@ -1,0 +1,7 @@
+node_modules/
+*.out
+*.vvp
+gen_check.*
+.playwright-mcp/
+.DS_Store
+Thumbs.db

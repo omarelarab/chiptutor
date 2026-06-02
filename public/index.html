@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ChipTutor — Learn Digital Logic &amp; Chip Design</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <!-- ============ TOP LEVEL TITLE BAR ============ -->
+  <header id="topbar">
+    <div class="brand">
+      <span class="brand-mark">⚡</span>
+      <span class="brand-name">ChipTutor</span>
+    </div>
+    <div id="levelbar" class="levelbar">
+      <span id="level-index" class="level-index">Level 1</span>
+      <div class="level-text">
+        <h1 id="level-title">Loading…</h1>
+        <p id="level-goal">Loading curriculum…</p>
+      </div>
+      <div id="solve-badge" class="solve-badge" data-solved="false">
+        <span class="dot"></span>
+        <span class="solve-label">Not solved yet</span>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <button id="prev-level" class="btn btn-ghost" type="button" title="Previous level">‹ Prev</button>
+      <button id="next-level" class="btn btn-ghost" type="button" title="Next level">Next ›</button>
+    </div>
+  </header>
+
+  <!-- ============ MAIN 3-COLUMN WORKSPACE ============ -->
+  <main id="workspace">
+    <!-- LEFT: palette of unlocked components -->
+    <aside id="palette" class="panel">
+      <h2 class="panel-title">Palette</h2>
+      <p class="panel-hint">Drag a part onto the board.</p>
+      <div id="palette-items" class="palette-items">
+        <!-- board.js populates draggable palette items here, filtered by level.palette -->
+      </div>
+      <div class="palette-legend">
+        <h3>How to play</h3>
+        <ul>
+          <li>Drag parts from here to the board.</li>
+          <li>Click an output port, then an input port, to wire them.</li>
+          <li>Click an <b>INPUT</b> switch to flip it on/off.</li>
+          <li>Watch the <b>OUTPUT</b> bulb light up.</li>
+        </ul>
+      </div>
+    </aside>
+
+    <!-- CENTER: the circuit board (SVG wires + absolutely positioned component divs) -->
+    <section id="board-wrap" class="panel board-panel">
+      <div id="board" class="board">
+        <!-- SVG layer for wires (behind components) -->
+        <svg id="wire-layer" class="wire-layer" xmlns="http://www.w3.org/2000/svg">
+          <!-- board.js draws <path>/<line> wires here; this layer also shows the in-progress wire -->
+        </svg>
+        <!-- Component layer: board.js appends absolutely-positioned .component divs -->
+        <div id="component-layer" class="component-layer"></div>
+        <!-- Empty-state hint shown when board has no components -->
+        <div id="board-empty" class="board-empty">
+          <p>Drag a part from the palette to begin.</p>
+        </div>
+        <!-- board.js writes transient status / hints here -->
+        <div id="board-status" class="board-status" data-state="ok"></div>
+      </div>
+    </section>
+
+    <!-- RIGHT: split column — tutor chat (top) + live Verilog (bottom) -->
+    <aside id="right-col" class="right-col">
+      <!-- TUTOR CHAT (top) -->
+      <section id="tutor-panel" class="panel tutor-panel">
+        <header class="tutor-head">
+          <h2 class="panel-title">Tutor</h2>
+          <span id="tutor-status" class="tutor-status" data-state="idle">Ready</span>
+        </header>
+        <div id="chat-log" class="chat-log" aria-live="polite">
+          <!-- tutor.js renders chat bubbles here -->
+        </div>
+        <form id="chat-form" class="chat-form" autocomplete="off">
+          <input
+            id="chat-input"
+            class="chat-input"
+            type="text"
+            placeholder="Ask the tutor a question…"
+            aria-label="Message to tutor"
+          />
+          <button id="send-btn" class="btn btn-secondary" type="submit" title="Send message">Send</button>
+        </form>
+        <button id="check-btn" class="btn btn-primary check-btn" type="button">
+          Check / Ask tutor
+        </button>
+      </section>
+
+      <!-- LIVE VERILOG PANEL (bottom) -->
+      <section id="verilog-panel" class="panel verilog-panel">
+        <header class="verilog-head">
+          <h2 class="panel-title">Verilog <span class="live-pill">live</span></h2>
+          <button id="copy-verilog" class="btn btn-ghost btn-tiny" type="button" title="Copy Verilog">Copy</button>
+        </header>
+        <pre id="verilog-out" class="verilog-out"><code id="verilog-code">// Build a circuit to see its Verilog…</code></pre>
+      </section>
+    </aside>
+  </main>
+
+  <!-- board.js owns the board/circuit + live Verilog; tutor.js owns chat + curriculum.
+       tutor.js is the app entry: it imports board.js's API, calls Board.mount(), and
+       drives levels via Board.setLevel(). board.js is also loaded here so it is fetched
+       eagerly; ESM caches it as a single instance shared with tutor.js's import. -->
+  <script type="module" src="./board.js"></script>
+  <script type="module" src="./tutor.js"></script>
+</body>
+</html>

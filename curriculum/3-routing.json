@@ -1,0 +1,170 @@
+[
+  {
+    "id": "8",
+    "title": "The 2-to-1 Multiplexer (Data Selector)",
+    "goal": "Build a selector from AND/OR/NOT: when the control bit s is 0 pass input a through, when s is 1 pass input b. This multiplexer is how a CPU STEERS data, choosing which value flows down a wire, used everywhere in the ALU, registers, and datapath.",
+    "palette": [
+      "INPUT",
+      "OUTPUT",
+      "NOT",
+      "AND",
+      "OR"
+    ],
+    "target": {
+      "inputs": [
+        "a",
+        "b",
+        "s"
+      ],
+      "outputs": [
+        "y"
+      ],
+      "rows": [
+        {
+          "in": [
+            0,
+            0,
+            0
+          ],
+          "out": [
+            0
+          ]
+        },
+        {
+          "in": [
+            0,
+            0,
+            1
+          ],
+          "out": [
+            0
+          ]
+        },
+        {
+          "in": [
+            0,
+            1,
+            0
+          ],
+          "out": [
+            0
+          ]
+        },
+        {
+          "in": [
+            0,
+            1,
+            1
+          ],
+          "out": [
+            1
+          ]
+        },
+        {
+          "in": [
+            1,
+            0,
+            0
+          ],
+          "out": [
+            1
+          ]
+        },
+        {
+          "in": [
+            1,
+            0,
+            1
+          ],
+          "out": [
+            0
+          ]
+        },
+        {
+          "in": [
+            1,
+            1,
+            0
+          ],
+          "out": [
+            1
+          ]
+        },
+        {
+          "in": [
+            1,
+            1,
+            1
+          ],
+          "out": [
+            1
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "9",
+    "title": "Demultiplexer (Routing One to Many)",
+    "goal": "Do the opposite of a mux: take one input in and a control s, and send in to output y0 when s=0 or to y1 when s=1 (the other stays 0). This routing is how a CPU decides WHICH destination, like which register, a value should be written to.",
+    "palette": [
+      "INPUT",
+      "OUTPUT",
+      "NOT",
+      "AND",
+      "OR"
+    ],
+    "target": {
+      "inputs": [
+        "in",
+        "s"
+      ],
+      "outputs": [
+        "y0",
+        "y1"
+      ],
+      "rows": [
+        {
+          "in": [
+            0,
+            0
+          ],
+          "out": [
+            0,
+            0
+          ]
+        },
+        {
+          "in": [
+            0,
+            1
+          ],
+          "out": [
+            0,
+            0
+          ]
+        },
+        {
+          "in": [
+            1,
+            0
+          ],
+          "out": [
+            1,
+            0
+          ]
+        },
+        {
+          "in": [
+            1,
+            1
+          ],
+          "out": [
+            0,
+            1
+          ]
+        }
+      ]
+    }
+  }
+]

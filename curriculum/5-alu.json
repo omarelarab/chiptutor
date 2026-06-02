@@ -1,0 +1,230 @@
+[
+  {
+    "id": "13",
+    "title": "A 1-Bit ALU: One Control Bit, Two Operations",
+    "goal": "Build a tiny arithmetic-logic unit: a control bit op picks the result. When op=0 output a AND b (a logic op); when op=1 output a XOR b as the add sum, with cout = a AND b. This is the first time a control signal SELECTS what the hardware computes, the seed of the CPU's ALU.",
+    "palette": [
+      "INPUT",
+      "OUTPUT",
+      "NOT",
+      "AND",
+      "OR",
+      "XOR"
+    ],
+    "target": {
+      "inputs": [
+        "a",
+        "b",
+        "op"
+      ],
+      "outputs": [
+        "cout",
+        "r"
+      ],
+      "rows": [
+        {
+          "in": [
+            0,
+            0,
+            0
+          ],
+          "out": [
+            0,
+            0
+          ]
+        },
+        {
+          "in": [
+            0,
+            0,
+            1
+          ],
+          "out": [
+            0,
+            0
+          ]
+        },
+        {
+          "in": [
+            0,
+            1,
+            0
+          ],
+          "out": [
+            0,
+            0
+          ]
+        },
+        {
+          "in": [
+            0,
+            1,
+            1
+          ],
+          "out": [
+            0,
+            1
+          ]
+        },
+        {
+          "in": [
+            1,
+            0,
+            0
+          ],
+          "out": [
+            0,
+            0
+          ]
+        },
+        {
+          "in": [
+            1,
+            0,
+            1
+          ],
+          "out": [
+            0,
+            1
+          ]
+        },
+        {
+          "in": [
+            1,
+            1,
+            0
+          ],
+          "out": [
+            0,
+            1
+          ]
+        },
+        {
+          "in": [
+            1,
+            1,
+            1
+          ],
+          "out": [
+            1,
+            0
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "14",
+    "title": "ALU With a Zero Flag",
+    "goal": "Extend your 1-bit ALU with a 'zero' output that is 1 exactly when the result r is 0 (just a NOT of r). CPUs use this zero flag to make decisions, like whether to take a branch, so the ALU does not only compute, it also reports.",
+    "palette": [
+      "INPUT",
+      "OUTPUT",
+      "NOT",
+      "AND",
+      "OR",
+      "XOR"
+    ],
+    "target": {
+      "inputs": [
+        "a",
+        "b",
+        "op"
+      ],
+      "outputs": [
+        "r",
+        "zero"
+      ],
+      "rows": [
+        {
+          "in": [
+            0,
+            0,
+            0
+          ],
+          "out": [
+            0,
+            1
+          ]
+        },
+        {
+          "in": [
+            0,
+            0,
+            1
+          ],
+          "out": [
+            0,
+            1
+          ]
+        },
+        {
+          "in": [
+            0,
+            1,
+            0
+          ],
+          "out": [
+            0,
+            1
+          ]
+        },
+        {
+          "in": [
+            0,
+            1,
+            1
+          ],
+          "out": [
+            1,
+            0
+          ]
+        },
+        {
+          "in": [
+            1,
+            0,
+            0
+          ],
+          "out": [
+            0,
+            1
+          ]
+        },
+        {
+          "in": [
+            1,
+            0,
+            1
+          ],
+          "out": [
+            1,
+            0
+          ]
+        },
+        {
+          "in": [
+            1,
+            1,
+            0
+          ],
+          "out": [
+            1,
+            0
+          ]
+        },
+        {
+          "in": [
+            1,
+            1,
+            1
+          ],
+          "out": [
+            0,
+            1
+          ]
+        }
+      ]
+    }
+  }
+]
